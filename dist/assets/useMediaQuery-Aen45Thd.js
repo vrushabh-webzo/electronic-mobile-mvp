@@ -1,0 +1,1 @@
+import{r as s}from"./redux-B42v27Qp.js";function o(e){const[a,n]=s.useState(()=>typeof window>"u"?!1:window.matchMedia(e).matches);return s.useEffect(()=>{const t=window.matchMedia(e),r=c=>n(c.matches);return n(t.matches),t.addEventListener("change",r),()=>t.removeEventListener("change",r)},[e]),a}function i(){return o("(prefers-reduced-motion: reduce)")}export{o as a,i as u};

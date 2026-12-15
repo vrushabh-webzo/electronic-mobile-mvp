@@ -1,0 +1,19 @@
+:root {
+  --color-ivory-rgb: 247 246 243;
+  --color-white-rgb: 255 255 255;
+  --color-charcoal-rgb: 23 23 23;
+  --color-pale-gray-rgb: 232 231 228;
+  --color-sage-rgb: 168 179 160;
+  --color-muted-rgb: 107 106 103;
+
+  --color-ivory: #F7F6F3;
+  --color-white: #FFFFFF;
+  --color-charcoal: #171717;
+  --color-pale-gray: #E8E7E4;
+  --color-sage: #A8B3A0;
+  --color-muted: #6B6A67;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+}

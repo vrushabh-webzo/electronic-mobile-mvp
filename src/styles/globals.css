@@ -1,0 +1,87 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .label-micro {
+    @apply font-sans text-[11px] uppercase tracking-[0.15em] font-medium text-muted;
+  }
+
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-charcoal px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.15em] text-ivory transition-all duration-300 ease-luxury hover:bg-charcoal/90 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-charcoal/20 bg-transparent px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.15em] text-charcoal transition-all duration-300 ease-luxury hover:border-charcoal hover:bg-charcoal hover:text-ivory active:scale-[0.98];
+  }
+
+  .card-editorial {
+    @apply rounded-[20px] border border-paleGray bg-white shadow-editorial transition-shadow duration-500 ease-luxury hover:shadow-editorial-hover;
+  }
+}
+
+/* Hide window scrollbar while keeping smooth scroll */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
