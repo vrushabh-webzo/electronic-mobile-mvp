@@ -4,6 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
+.italic {
+  font-style: normal;
+}
+
 @layer base {
   html {
     background-color: var(--color-ivory);
