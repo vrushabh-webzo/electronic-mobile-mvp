@@ -50,9 +50,8 @@ export default function Header() {
           hidden ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12">
-          {/* Left: Logo First + Divider + Nav Links */}
-          <div className="flex items-center gap-5 lg:gap-7">
+        <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto] items-center px-5 sm:px-8 lg:h-20 lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+          <div className="flex items-center">
             <Link
               to="/"
               className="flex items-center gap-2.5 text-charcoal"
@@ -67,40 +66,40 @@ export default function Header() {
                 NOVAIRE
               </span>
             </Link>
-
-            <span className="hidden h-5 w-px bg-charcoal/15 lg:block" aria-hidden="true" />
-
-            <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
-              {NAV_LINKS.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `font-sans text-xs font-medium tracking-wide transition-colors ${
-                      isActive ? 'text-charcoal' : 'text-charcoal/65 hover:text-charcoal'
-                    }`
-                  }
-                >
-                  {link.label}
-                  {link.to === '/compare' && compareCount > 0 && (
-                    <span className="ml-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-sage/60 text-[10px] font-semibold text-charcoal">
-                      {compareCount}
-                    </span>
-                  )}
-                </NavLink>
-              ))}
-            </nav>
           </div>
 
-          {/* Right: Search + Cart + Pill CTA + Mobile Menu */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-7 lg:flex lg:justify-self-center"
+          >
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `font-sans text-sm font-medium tracking-wide transition-colors ${
+                    isActive ? 'text-charcoal' : 'text-charcoal/65 hover:text-charcoal'
+                  }`
+                }
+              >
+                {link.label}
+                {link.to === '/compare' && compareCount > 0 && (
+                  <span className="ml-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-sage/60 text-[10px] font-semibold text-charcoal">
+                    {compareCount}
+                  </span>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center justify-self-end gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={() => dispatch(setSearchOpen(true))}
               aria-label="Search smartphones"
               className="flex h-9 w-9 items-center justify-center rounded-full text-charcoal/80 transition hover:bg-paleGray/70 hover:text-charcoal"
             >
-              <Search className="h-4 w-4 stroke-[1.75]" />
+              <Search className="h-5 w-5 stroke-[1.75]" />
             </button>
 
             <button
@@ -110,7 +109,7 @@ export default function Header() {
               aria-label={`Open shopping bag (${cartCount} items)`}
               className="flex h-9 items-center gap-1.5 rounded-full border border-charcoal/12 bg-ivory/80 px-3 text-charcoal transition hover:border-charcoal/30"
             >
-              <ShoppingBag className="h-3.5 w-3.5 stroke-[1.75]" />
+              <ShoppingBag className="h-4 w-4 stroke-[1.75]" />
               <AnimatePresence mode="popLayout">
                 <motion.span
                   key={cartCount}

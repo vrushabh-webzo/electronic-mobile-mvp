@@ -82,8 +82,27 @@ body::-webkit-scrollbar {
   animation-play-state: paused;
 }
 
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+.animate-hero-float-delayed {
+  animation: heroFloat 6s ease-in-out -2.5s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-hero-float,
+  .animate-hero-float-delayed {
     animation: none;
   }
 }

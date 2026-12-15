@@ -9,6 +9,7 @@ import {
   MapPin,
   ShieldCheck,
   Sparkles,
+  Smartphone,
   Truck,
 } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
@@ -204,17 +205,54 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right Featured Original Mobile Photo */}
-          <div className="relative lg:col-span-6">
-            <div className="overflow-hidden rounded-[24px] border border-paleGray bg-white shadow-editorial">
-              <div className="aspect-[4/4.2] overflow-hidden bg-[#ECEAE4]">
-                <img
-                  ref={heroImgRef}
-                  src="/images/hero.jpg"
-                  alt="NOVAIRE Featured Flagship Smartphone"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+          {/* Featured phone image with soft orbital accents */}
+          <div className="relative isolate mx-auto w-full max-w-[520px] lg:col-span-6">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-5 rounded-full border border-sage/30"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-8 rounded-full bg-sage/30 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-2 top-8 h-28 w-28 rounded-full bg-[#E9B8A2]/50 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-1 left-0 h-32 w-32 rounded-full bg-[#DDE3D7]/80 blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute left-5 top-1/4 z-20 flex h-11 w-11 animate-hero-float items-center justify-center rounded-full border border-white/70 bg-white/90 text-charcoal shadow-editorial"
+            >
+              <Cpu className="h-4 w-4" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute right-8 top-6 z-20 h-3 w-3 animate-hero-float-delayed rounded-full bg-[#E9B8A2] shadow-[0_0_22px_rgba(233,184,162,0.8)]"
+            />
+            <div className="relative aspect-square overflow-hidden rounded-full border-[8px] border-white/80 bg-[#ECEAE4] shadow-[0_30px_90px_rgba(23,23,23,0.14)]">
+              <img
+                ref={heroImgRef}
+                src={ASSETS.hero}
+                alt="Blue flagship smartphones arranged on a wooden surface"
+                className="h-full w-full scale-110 object-cover"
+              />
+            </div>
+            <div className="absolute bottom-8 right-0 flex animate-hero-float items-center gap-3 rounded-2xl border border-white/70 bg-white/90 px-4 py-3 shadow-editorial backdrop-blur-md sm:bottom-10 sm:right-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sage/25 text-charcoal">
+                <Smartphone className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block font-sans text-[10px] uppercase tracking-[0.16em] text-muted">
+                  The edit
+                </span>
+                <span className="mt-0.5 block font-serif text-base text-charcoal">
+                  Curated to inspire
+                </span>
+              </span>
             </div>
           </div>
         </div>

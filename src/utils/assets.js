@@ -2,7 +2,7 @@
 // Swap any entry with a different local file or CDN URL in this single file.
 
 export const ASSETS = {
-  hero: '/images/hero.jpg',
+  hero: '/images/s25fe.jpg',
   exchange: '/images/exchange.jpg',
   store: '/images/store.jpg',
   fold: '/images/fold.jpg',

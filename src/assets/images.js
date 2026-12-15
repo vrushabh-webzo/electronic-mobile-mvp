@@ -2,7 +2,7 @@
 // All local images are served from /images/ (copied from workspace /image).
 
 export const ASSETS = {
-  hero: '/images/hero.jpg',
+  hero: '/images/s25fe.jpg',
   fold: '/images/fold.jpg',
   ultraFlat: '/images/ultra_flat.jpg',
   exchange: '/images/exchange.jpg',
